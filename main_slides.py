@@ -312,14 +312,14 @@ class Opening_Slide(Slide):
 class Intro_QED_Slide(Slide):
     def construct(self):
 
-        grid = NumberPlane(
-            x_range=[-8, 8, 1],
-            y_range=[-5, 5, 1],
-            background_line_style={"stroke_opacity": 0.3},
-            axis_config={"stroke_opacity": 0.5},
-            faded_line_ratio=2,
-        )
-        self.add(grid)
+        # grid = NumberPlane(
+        #     x_range=[-8, 8, 1],
+        #     y_range=[-5, 5, 1],
+        #     background_line_style={"stroke_opacity": 0.3},
+        #     axis_config={"stroke_opacity": 0.5},
+        #     faded_line_ratio=2,
+        # )
+        # self.add(grid)
 
         # ── Slide indicator ────────────────────────────────────────────────
         self.slide_index = 1
@@ -833,6 +833,286 @@ class Intro_QED_Slide(Slide):
     class DefaultTemplate(Slide):
         def construct(self):
             pass
+
+
+class HCI_Slide(Slide):
+
+    random.seed(0)
+    np.random.seed(0)
+
+    def construct(self):
+        ### Redefine play
+        # _original_play = self.play
+
+        # def play_and_wait(*args, **kwargs):
+        #     _original_play(*args, **kwargs)
+        #     self.wait()
+
+        # self.play = play_and_wait
+        ### Rest of slide
+
+        self.slide_index = 3
+
+        self.slide_indicator = Text(
+            f"{self.slide_index}",
+            font_size=28,
+            color=GREY_B,
+        ).to_corner(DR, buff=0.3)
+
+        self.add(self.slide_indicator)
+
+        def update_slide_indicator():
+            new = Text(
+                f"{self.slide_index}",
+                font_size=28,
+                color=GREY_B,
+            ).to_corner(DR, buff=0.3)
+
+            self.play(Transform(self.slide_indicator, new), run_time=0.2)
+
+        def ellipse_point_tilted(a, b, tilt, tilt2, t):
+            local_x = a * np.cos(t)
+            local_y = b * np.sin(t)
+            rx = local_x * np.cos(tilt) - local_y * np.sin(tilt)
+            ry = local_x * np.sin(tilt) + local_y * np.cos(tilt)
+            rx2 = rx * np.cos(tilt2) - ry * 0.3 * np.sin(tilt2)
+            ry2 = rx * np.sin(tilt2) * 0.3 + ry * np.cos(tilt2)
+            return np.array([rx2, ry2, 0])
+
+        def random_in_sphere(radius):
+            v = np.random.normal(size=3)
+            v /= np.linalg.norm(v)
+            v *= np.random.random() ** (1 / 3)
+            return radius * v
+
+        def generate_nucleus(A, Z, radius=1.2):
+            positions = [random_in_sphere(radius) for _ in range(A)]
+            np.random.shuffle(positions)
+            types = np.array(["p"] * Z + ["n"] * (A - Z))
+            np.random.shuffle(types)
+            return positions, types
+
+        # ── Uranium nucleus ─────────────────────────────────────────────
+        Z = 92
+        A = 238
+
+        label = VGroup(
+            Text("Uranium", font_size=32, color=WHITE),
+            Text("92 electrons", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.15)
+
+        box = SurroundingRectangle(
+            label,
+            buff=0.3,
+            color=WHITE,
+            stroke_width=0.8,
+            stroke_opacity=0.5,
+            fill_color=BLACK,
+            fill_opacity=0.7,
+        )
+
+        label_group = VGroup(box, label).to_corner(UL, buff=0.4)
+        label_group.set_z_index(10)
+
+        self.add(label_group)
+
+        positions, types = generate_nucleus(A, Z, radius=0.5)
+        nucleons = VGroup()
+        for pos, kind in zip(positions, types):
+            color = proton_color if kind == "p" else neutron_color
+            ball = Circle(radius=0.08, stroke_width=0)
+            ball.set_fill(color, opacity=1)
+            ball.move_to(pos)
+            highlight = Circle(radius=0.03, stroke_width=0)
+            highlight.set_fill(WHITE, opacity=0.25)
+            highlight.move_to(pos + 0.02 * UP + 0.02 * LEFT)
+            nucleons.add(ball, highlight)
+        nucleons.scale(0.9).move_to(ORIGIN)
+
+        # ── Electron shells for Uranium: 2,8,18,32,21,9,2 ──────────────
+        shell_counts = [2, 8, 18, 32, 21, 9, 2]
+        # base_radii scaled up by 2.5x from [0.8, 1.3, 1.9, 2.6, 3.3, 4.0, 4.6]
+        base_radii = [2.0, 3.25, 4.75, 6.5, 8.25, 10.0, 11.5]
+        b_ratio = 0.38
+        speeds = [2.4, 1.8, 1.4, 1.0, 0.75, 0.55, 0.40]
+
+        all_electrons = []
+        all_orbits = []
+        electron_params = []  # store (a, b, tilt, tilt2) per electron
+
+        random.seed(42)
+        np.random.seed(42)
+
+        for shell_idx, (count, shell_a) in enumerate(zip(shell_counts, base_radii)):
+            speed = speeds[shell_idx]
+
+            for i in range(count):
+                phase = 2 * PI * i / count
+
+                tilt = random.uniform(0, PI)
+                tilt2 = random.uniform(0, PI * 0.6)
+                a = shell_a * random.uniform(0.88, 1.12)
+                b = a * b_ratio * random.uniform(0.75, 1.25)
+
+                electron_params.append((a, b, tilt, tilt2))
+
+                e = make_electron(radius=0.05)
+                e.move_to(ellipse_point_tilted(a, b, tilt, tilt2, phase))
+
+                def make_updater(
+                    a=a, b=b, tilt=tilt, tilt2=tilt2, phase=phase, speed=speed
+                ):
+                    state = {"t": phase}
+
+                    def updater(mob, dt):
+                        state["t"] += dt * speed
+                        mob.move_to(ellipse_point_tilted(a, b, tilt, tilt2, state["t"]))
+
+                    return updater
+
+                e.add_updater(make_updater())
+                all_electrons.append(e)
+
+        electrons_group = VGroup(*all_electrons)
+
+        # ── Animate ─────────────────────────────────────────────────────
+        self.play(GrowFromCenter(nucleons), Create(label_group))
+        self.play(Create(electrons_group))
+        self.wait(30)
+        self.next_slide()
+
+        chosen_e = all_electrons.pop(20)
+        chosen_a, chosen_b, chosen_tilt, chosen_tilt2 = electron_params[20]
+
+        label2 = VGroup(
+            Text("Hydrogen-like Uranium", font_size=32, color=WHITE),
+            Text("1 electron", font_size=22, color=GREY_B),
+        ).arrange(DOWN, buff=0.15)
+
+        box2 = SurroundingRectangle(
+            label2,
+            buff=0.3,
+            color=WHITE,
+            stroke_width=0.8,
+            stroke_opacity=0.5,
+            fill_color=BLACK,
+            fill_opacity=0.7,
+        )
+        label_group2 = VGroup(box2, label2).to_corner(UL, buff=0.4)
+        label_group2.set_z_index(10)
+
+        self.play(
+            *[Uncreate(e) for e in all_electrons[:]],
+            Transform(label_group, label_group2),
+        )
+        self.wait(30)
+        self.next_slide()
+
+        chosen_e.clear_updaters()
+
+        a_tracker = ValueTracker(chosen_a)
+        b_tracker = ValueTracker(chosen_b)
+        t_val = [0.0]
+        speed_val = [speeds[0]]
+
+        def shrink_updater(mob, dt):
+            # gradually speed up as orbit collapses (angular momentum hint)
+            speed_val[0] += dt * 0.4
+            t_val[0] += dt * speed_val[0]
+            mob.move_to(
+                ellipse_point_tilted(
+                    a_tracker.get_value(),
+                    b_tracker.get_value(),
+                    chosen_tilt,
+                    chosen_tilt2,
+                    t_val[0],
+                )
+            )
+
+        chosen_e.add_updater(shrink_updater)
+
+        # collapse to a very tight orbit (HCI: nearly bare nucleus)
+        self.play(
+            a_tracker.animate.set_value(chosen_a * 0.2),
+            b_tracker.animate.set_value(chosen_b * 0.2),
+            chosen_e.animate.set_color(electron_color),
+            run_time=3.0,
+            rate_func=smooth,
+        )
+
+        self.wait(5.5)
+        chosen_e.clear_updaters()
+
+        self.wait(2)
+        self.next_slide()
+
+        # ── SLIDE 4 — zoom nucleus ────────────────────────────────────────
+        atom = VGroup(nucleons, chosen_e)
+        self.play(
+            atom.animate.scale(2.5),
+            run_time=3.0,
+            rate_func=smooth,
+        )
+
+        self.wait()
+        self.next_slide()
+
+        label3 = Text("High electric field", color=GREEN_D).move_to(
+            UP * 2 + 2.5 * RIGHT
+        )
+
+        self.play(Create(label3))
+        self.wait()
+        self.next_slide()
+
+        pos = chosen_e.get_center()
+        a = np.linalg.norm(pos)
+        b = a * 0.6
+        orbit1 = Ellipse(
+            width=2 * a,
+            height=2 * b,
+            color=WHITE,
+            stroke_opacity=0.6,
+            stroke_width=1.0,
+        ).rotate(np.arctan2(pos[1], pos[0]))
+
+        self.play(Create(orbit1), run_time=0.8)
+
+        ghost = nucleons.copy().set_opacity(0.2)
+        self.add(ghost)
+
+        orbit2 = (
+            Ellipse(
+                width=2 * a,
+                height=2 * b,
+                color=WHITE,
+                stroke_opacity=0.6,
+                stroke_width=1.0,
+            )
+            .rotate(np.arctan2(pos[1], pos[0]))
+            .scale(1.2)
+        )
+
+        orbit1_dashed = DashedVMobject(orbit1, num_dashes=30, dashed_ratio=0.5)
+        orbit1_dashed.set_stroke(opacity=0.35)
+
+        label4 = Text(
+            "Limiting uncertainties\nfrom nuclear size",
+            color=RED_D,
+            font_size=DEFAULT_FONT_SIZE * 0.8,
+        ).move_to(DOWN * 2 + 2.5 * LEFT)
+
+        self.play(
+            FadeOut(orbit1),
+            FadeIn(orbit1_dashed),
+            nucleons.animate.scale(0.8),
+            chosen_e.animate.move_to(chosen_e.get_center() * 1.2),
+            Create(orbit2),
+            Create(label4),
+            run_time=2.5,
+            rate_func=smooth,
+        )
+        self.wait()
 
 
 if __name__ == "__main__":

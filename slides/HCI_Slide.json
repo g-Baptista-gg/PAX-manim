@@ -1,0 +1,81 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/86d36ba01b98c22de23642aeae33dafa4f405c0e9ef2d6aca8f4fbbe8a344a74.mp4",
+      "rev_file": "slides/files/HCI_Slide/86d36ba01b98c22de23642aeae33dafa4f405c0e9ef2d6aca8f4fbbe8a344a74_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/dee51df345caead0358f09ae599654f9ff8f215d127c7209243a880a06903d0f.mp4",
+      "rev_file": "slides/files/HCI_Slide/dee51df345caead0358f09ae599654f9ff8f215d127c7209243a880a06903d0f_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/6352825455b68ceb32e4e66f16ebb981edee7d4119f88bc37bb6ef24b700a79e.mp4",
+      "rev_file": "slides/files/HCI_Slide/6352825455b68ceb32e4e66f16ebb981edee7d4119f88bc37bb6ef24b700a79e_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/7a70944464d6e148b20348a55402394064b80312e5348b7573fc4b04bd2dd4d7.mp4",
+      "rev_file": "slides/files/HCI_Slide/7a70944464d6e148b20348a55402394064b80312e5348b7573fc4b04bd2dd4d7_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/d33e83e17eb2777a29b72f6700f323ac2db35bf3b1bf875bf95eba0da21ffb91.mp4",
+      "rev_file": "slides/files/HCI_Slide/d33e83e17eb2777a29b72f6700f323ac2db35bf3b1bf875bf95eba0da21ffb91_reversed.mp4"
+    },
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/HCI_Slide/2ec4c4d40a6b90755c04e572026b33b073238c78bd77acb47a1ee92f181d8e99.mp4",
+      "rev_file": "slides/files/HCI_Slide/2ec4c4d40a6b90755c04e572026b33b073238c78bd77acb47a1ee92f181d8e99_reversed.mp4"
+    }
+  ],
+  "resolution": [
+    854,
+    480
+  ],
+  "background_color": "black"
+}
