@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+media/
+*.mp4
+*.gif
+.DS_Store
+.vscode/
+.idea/
