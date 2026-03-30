@@ -830,9 +830,105 @@ class Intro_QED_Slide(Slide):
 
         self.next_slide()
 
-    class DefaultTemplate(Slide):
-        def construct(self):
-            pass
+        mixed_diagram1 = VGroup(
+            Line(6 * LEFT + 1 * UP, 3 * LEFT + 1 * UP),
+            Line(6 * LEFT + 0.9 * UP, 3 * LEFT + 0.9 * UP),
+            # make_photon(5 * LEFT + 1 * UP, 4 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_arc_photon(
+                3.5 * LEFT + 0.95 * UP,
+                5.5 * LEFT + 0.95 * UP,
+                -PI,
+                n_waves=6,
+                amplitude=0.15,
+                add_arrow=False,
+                tail=0.1,
+                head=0.1,
+            ),
+            make_photon(4.5 * LEFT + 1 * UP, 4.5 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            Circle(0.5, color=WHITE).move_to(4.5 * LEFT + 2.5 * UP),
+            make_arrow_tip(5 * LEFT + 2.5 * UP, UP, WHITE),
+            make_arrow_tip(4 * LEFT + 2.5 * UP, DOWN, WHITE),
+        )
+
+        mixed_diagram2 = VGroup(
+            Line(6 * LEFT + 1 * UP, 3 * LEFT + 1 * UP),
+            Line(6 * LEFT + 0.9 * UP, 3 * LEFT + 0.9 * UP),
+            # make_photon(5 * LEFT + 1 * UP, 4 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_photon(4.5 * LEFT + 1 * UP, 4.5 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_photon(
+                5 * LEFT + 2.5 * UP,
+                4 * LEFT + 2.5 * UP,
+                n_waves=4,
+                amplitude=0.1,
+                tail=0.05,
+            ),
+            Circle(0.5, color=WHITE).move_to(4.5 * LEFT + 2.5 * UP),
+            # make_arrow_tip(5 * LEFT + 2.5 * UP, UP, WHITE),
+            # make_arrow_tip(4 * LEFT + 2.5 * UP, DOWN, WHITE),
+        ).shift(4.5 * RIGHT)
+
+        mixed_diagram2 = VGroup(
+            Line(6 * LEFT + 1 * UP, 3 * LEFT + 1 * UP),
+            Line(6 * LEFT + 0.9 * UP, 3 * LEFT + 0.9 * UP),
+            # make_photon(5 * LEFT + 1 * UP, 4 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_photon(4.5 * LEFT + 1 * UP, 4.5 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_photon(
+                5 * LEFT + 2.5 * UP,
+                4 * LEFT + 2.5 * UP,
+                n_waves=4,
+                amplitude=0.1,
+                tail=0.05,
+            ),
+            Circle(0.5, color=WHITE).move_to(4.5 * LEFT + 2.5 * UP),
+            # make_arrow_tip(5 * LEFT + 2.5 * UP, UP, WHITE),
+            # make_arrow_tip(4 * LEFT + 2.5 * UP, DOWN, WHITE),
+        ).shift(4.5 * RIGHT, 3 * DOWN)
+
+        mixed_diagram3 = VGroup(
+            Line(6 * LEFT + 1 * UP, 3 * LEFT + 1 * UP),
+            Line(6 * LEFT + 0.9 * UP, 3 * LEFT + 0.9 * UP),
+            # make_photon(5 * LEFT + 1 * UP, 4 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            make_arc_photon(
+                5.5 * LEFT + 0.95 * UP,
+                5 * LEFT + 2.5 * UP,
+                PI / 2,
+                n_waves=3,
+                amplitude=0.15,
+                add_arrow=False,
+                tail=0.1,
+                head=0.1,
+            ),
+            make_arc_photon(
+                4 * LEFT + 2.5 * UP,
+                3.5 * LEFT + 0.95 * UP,
+                PI / 2,
+                n_waves=3,
+                amplitude=0.15,
+                add_arrow=False,
+                tail=0.1,
+                head=0.1,
+            ),
+            # make_photon(4.5 * LEFT + 1 * UP, 4.5 * LEFT + 2 * UP, tail=0.1, n_waves=3),
+            Circle(0.5, color=WHITE).move_to(4.5 * LEFT + 2.5 * UP),
+            # make_arrow_tip(5 * LEFT + 2.5 * UP, UP, WHITE),
+            # make_arrow_tip(4 * LEFT + 2.5 * UP, DOWN, WHITE),
+        ).shift(9 * RIGHT)
+
+        mixed_diagram_text = Paragraph("Mixed", "Diagrams", alignment="center").shift(
+            2 * UP
+        )
+
+        self.play(
+            FadeIn(mixed_diagram1),
+            FadeIn(mixed_diagram2),
+            FadeIn(mixed_diagram3),
+            FadeIn(mixed_diagram_text),
+        )
+
+        self.wait()
+        self.slide_index += 1
+        update_slide_indicator()
+        self.next_slide()
 
 
 class HCI_Slide(Slide):
@@ -1033,14 +1129,14 @@ class HCI_Slide(Slide):
 
         # collapse to a very tight orbit (HCI: nearly bare nucleus)
         self.play(
-            a_tracker.animate.set_value(chosen_a * 0.2),
-            b_tracker.animate.set_value(chosen_b * 0.2),
+            a_tracker.animate.set_value(chosen_a * 0.3),
+            b_tracker.animate.set_value(chosen_b * 0.3),
             chosen_e.animate.set_color(electron_color),
-            run_time=3.0,
+            run_time=2.5,
             rate_func=smooth,
         )
 
-        self.wait(5.5)
+        self.wait(3.5)
         chosen_e.clear_updaters()
 
         self.wait(2)
@@ -1078,7 +1174,7 @@ class HCI_Slide(Slide):
 
         self.play(Create(orbit1), run_time=0.8)
 
-        ghost = nucleons.copy().set_opacity(0.2)
+        ghost = nucleons.copy().set_opacity(0.1)
         self.add(ghost)
 
         orbit2 = (
@@ -1090,23 +1186,23 @@ class HCI_Slide(Slide):
                 stroke_width=1.0,
             )
             .rotate(np.arctan2(pos[1], pos[0]))
-            .scale(1.2)
+            .scale(0.8)
         )
 
         orbit1_dashed = DashedVMobject(orbit1, num_dashes=30, dashed_ratio=0.5)
         orbit1_dashed.set_stroke(opacity=0.35)
 
         label4 = Text(
-            "Limiting uncertainties\nfrom nuclear size",
+            "Limiting uncertainties\ncoming from the nuclear size",
             color=RED_D,
-            font_size=DEFAULT_FONT_SIZE * 0.8,
+            font_size=DEFAULT_FONT_SIZE * 0.5,
         ).move_to(DOWN * 2 + 2.5 * LEFT)
 
         self.play(
             FadeOut(orbit1),
             FadeIn(orbit1_dashed),
-            nucleons.animate.scale(0.8),
-            chosen_e.animate.move_to(chosen_e.get_center() * 1.2),
+            nucleons.animate.scale(0.6),
+            chosen_e.animate.move_to(chosen_e.get_center() * 0.8),
             Create(orbit2),
             Create(label4),
             run_time=2.5,
